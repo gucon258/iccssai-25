@@ -18,7 +18,8 @@ import {
   Sparkles,
   X,
   Hash,
-  Globe
+  Globe,
+  AlertCircle
 } from "lucide-react";
 import { technicalSessions } from "@/utils/technicalSessionsData";
 
@@ -185,6 +186,23 @@ export default function TechnicalSessionPage() {
               <span>View PDF in Browser</span>
             </a>
           </div>
+
+          {/* Conference Postponement Notice */}
+          <div className="max-w-4xl mx-auto mt-4 bg-amber-50 border border-amber-300 rounded-xl p-4 sm:p-5 shadow-sm text-amber-950">
+            <div className="flex items-start gap-3">
+              <div className="p-2 rounded-lg bg-amber-100 text-amber-700 mt-0.5 shrink-0">
+                <AlertCircle className="w-5 h-5 text-amber-600" />
+              </div>
+              <div className="space-y-1 text-left">
+                <h3 className="text-sm sm:text-base font-bold text-amber-900">
+                  Conference Postponed — Revised Dates: TBD (To be decided)
+                </h3>
+                <p className="text-xs sm:text-sm text-amber-800 leading-relaxed">
+                  Please note that the conference is currently postponed. The revised conference presentation dates and schedule timings are currently <strong>TBD (To be decided)</strong> and will be announced soon. All scheduled paper presentations and technical sessions below remain confirmed.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Filter & Search Card */}
@@ -193,9 +211,9 @@ export default function TechnicalSessionPage() {
           <div className="flex flex-wrap gap-2 border-b border-gray-100 pb-4">
             {[
               { id: "all", label: "All Days (49 Sessions)" },
-              { id: "1", label: "Day 1 · Nov 28, 2026 (Saturday)" },
-              { id: "2", label: "Day 2 · Nov 29, 2026 (Sunday)" },
-              { id: "3", label: "Day 3 · Nov 30, 2026 (Monday)" },
+              { id: "1", label: "Day 1 · Date: TBD (To be decided)" },
+              { id: "2", label: "Day 2 · Date: TBD (To be decided)" },
+              { id: "3", label: "Day 3 · Date: TBD (To be decided)" },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -343,7 +361,7 @@ export default function TechnicalSessionPage() {
                     <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-red-50">
                       <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/20 backdrop-blur-sm">
                         <Calendar className="w-4 h-4 text-amber-300" />
-                        <span>{session.date} ({session.dayOfWeek})</span>
+                        <span>Date: {session.date || "TBD (To be decided)"}</span>
                       </div>
                       <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/20 backdrop-blur-sm">
                         <Clock className="w-4 h-4 text-amber-300" />
@@ -461,8 +479,9 @@ export default function TechnicalSessionPage() {
             Important Notice for Presenters & Participants:
           </p>
           <ul className="list-disc list-inside space-y-1 text-amber-800">
-            <li>Authors presenting offline are requested to report to their designated session venue 15 minutes prior to the scheduled slot.</li>
-            <li>Online presenters will receive their virtual presentation room links and credentials via registered email before the session.</li>
+            <li><strong>Conference Postponement:</strong> The conference is postponed and revised presentation dates are currently <strong>TBD (To be decided)</strong>.</li>
+            <li>Authors presenting offline will be updated with their revised session dates and venue timings once finalized.</li>
+            <li>Online presenters will receive their virtual presentation room links and credentials via registered email prior to their sessions.</li>
             <li>For any queries or updates regarding the technical sessions, please contact the ICCSAI 2026 Organizing Committee.</li>
           </ul>
         </div>
